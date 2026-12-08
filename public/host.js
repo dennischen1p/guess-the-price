@@ -58,7 +58,10 @@ async function action(path, options, msgId, successText) {
 }
 
 // ---------- Views ----------
+const setTheme = (theme) => { document.body.dataset.theme = theme || "classic"; };
+
 function showView(id) {
+  if (id !== "dashboard") setTheme("classic");
   for (const v of ["auth", "games-view", "dashboard"]) $(v).hidden = v !== id;
 }
 
@@ -382,6 +385,8 @@ function renderSettings() {
     $("title-input").value = s.title;
     $("intro-input").value = s.intro;
     for (const r of document.querySelectorAll('input[name="signin"]')) r.checked = r.value === s.signIn;
+    for (const r of document.querySelectorAll('input[name="theme"]')) r.checked = r.value === s.theme;
+    setTheme(s.theme);
   }
 
   $("status-line").textContent = !s.closesAt ? "Open, no deadline" : s.closed ? "Closed" : "Open";
@@ -535,10 +540,11 @@ async function moveItem(index, delta) {
 // ---------- Settings and closing time ----------
 async function saveSettings() {
   const signIn = document.querySelector('input[name="signin"]:checked')?.value || "email";
+  const theme = document.querySelector('input[name="theme"]:checked')?.value || "classic";
   settingsDirty = false;
   await action(
     "settings",
-    { method: "POST", body: JSON.stringify({ title: $("title-input").value, intro: $("intro-input").value, signIn }) },
+    { method: "POST", body: JSON.stringify({ title: $("title-input").value, intro: $("intro-input").value, signIn, theme }) },
     "settings-msg",
     "Settings saved.",
   );
@@ -622,7 +628,8 @@ $("item-photo").addEventListener("change", onPhotoChosen);
 $("item-save-btn").addEventListener("click", saveItem);
 $("item-cancel-btn").addEventListener("click", () => { resetItemForm(); message("item-msg", ""); });
 $("settings-save-btn").addEventListener("click", saveSettings);
-for (const el of [$("title-input"), $("intro-input"), ...document.querySelectorAll('input[name="signin"]')]) {
+for (const r of document.querySelectorAll('input[name="theme"]')) r.addEventListener("change", () => setTheme(r.value));
+for (const el of [$("title-input"), $("intro-input"), ...document.querySelectorAll('input[name="signin"], input[name="theme"]')]) {
   el.addEventListener("input", () => { settingsDirty = true; });
   el.addEventListener("change", () => { settingsDirty = true; });
 }

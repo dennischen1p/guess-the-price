@@ -7,7 +7,7 @@
   <title>Host view | Holiday Price Game</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body data-theme="classic">
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Host view</p>
@@ -163,6 +163,18 @@
           <input id="title-input" class="text-input" maxlength="80" />
           <label for="intro-input" class="label">Welcome message</label>
           <textarea id="intro-input" class="text-input" maxlength="600"></textarea>
+          <fieldset class="theme-grid" aria-describedby="theme-hint">
+            <legend class="label">Theme</legend>
+            <label class="theme-option"><input type="radio" name="theme" value="classic" /><span class="theme-swatch" data-theme="classic" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Classic Christmas</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="winter" /><span class="theme-swatch" data-theme="winter" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Winter Wonderland</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="cabin" /><span class="theme-swatch" data-theme="cabin" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Cozy Cabin</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="candy" /><span class="theme-swatch" data-theme="candy" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Candy Cane</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="gingerbread" /><span class="theme-swatch" data-theme="gingerbread" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Gingerbread House</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="lights" /><span class="theme-swatch" data-theme="lights" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Festival of Lights</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="midnight" /><span class="theme-swatch" data-theme="midnight" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Midnight Sparkle</span></label>
+            <label class="theme-option"><input type="radio" name="theme" value="aurora" /><span class="theme-swatch" data-theme="aurora" aria-hidden="true"><span class="sw-hero"></span><span class="sw-btn"></span><span class="sw-accent"></span></span><span class="theme-name">Northern Lights</span></label>
+          </fieldset>
+          <p id="theme-hint" class="muted small">Changes the background, banner, and colors for players. This page previews your pick; click "Save settings" to apply it.</p>
           <p class="label">How players sign in</p>
           <div class="radio-row" role="radiogroup" aria-label="How players sign in">
             <label><input type="radio" name="signin" value="email" /> Name and email (one play per email)</label>

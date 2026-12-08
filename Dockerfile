@@ -6,4 +6,4 @@ RUN npm install --omit=dev && npm cache clean --force
 COPY . .
 EXPOSE 8080
 USER node
-CMD ["node", "server.js"]
+CMD ["node", "local-server.js"]

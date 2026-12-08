@@ -16,10 +16,27 @@ A price-guessing game where anyone with the invite code can create their own hos
 1. Go to `/host`, choose **Create account**, and enter name, email, password, and the invite code.
 2. Click **Create game**. Each host can have up to 10 games, each with up to 30 items.
 3. Add items: photo, name, optional description, and the real price. Reorder, edit, or delete them.
-4. Pick how players sign in (name only, or name and email), and optionally set a closing time.
+4. Pick a theme, how players sign in (name only, or name and email), and optionally set a closing time.
 5. Copy the game link and send it out. Watch results, remove a player, export CSV, or reset results.
 
 Items lock once someone starts playing (so scores stay fair). "Reset all results" unlocks them.
+
+## Themes
+
+Each game has its own theme, chosen under **Game settings**. Players see it on the game page.
+
+| Theme | Look |
+| --- | --- |
+| Classic Christmas | Pine green and berry red, stars and ornaments, light snowfall |
+| Winter Wonderland | Icy blues, snowflakes, falling snow |
+| Cozy Cabin | Warm plaid, burnt orange and forest green |
+| Candy Cane | Red and white stripes |
+| Gingerbread House | Cookie brown with white icing trim |
+| Festival of Lights | Royal blue, silver stars, gold accents |
+| Midnight Sparkle | Night sky with gold confetti (great for New Year's) |
+| Northern Lights | Dark sky with green and purple aurora, falling snow |
+
+Content panels stay light in every theme so text is easy to read. Falling snow is turned off for anyone whose device is set to reduce motion.
 
 ## Deploy on Vercel
 
@@ -37,7 +54,7 @@ All tables are named `hpg_*`, so this can safely share a database with the earli
 
 ```
 npm install
-HOST_SIGNUP_CODE=test ADMIN_KEY=test node server.js
+HOST_SIGNUP_CODE=test ADMIN_KEY=test node local-server.js
 ```
 
 Then open http://localhost:8080. Without `DATABASE_URL`, data is kept in memory and lost on restart.

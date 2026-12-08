@@ -2,9 +2,15 @@
   "name": "holiday-price-game",
   "version": "1.0.0",
   "private": true,
-  "description": "A holiday price-guessing game. Organizers add their own items, photos, and prices.",
+  "description": "A holiday price-guessing game. Hosts create accounts and build their own games with their own photos and prices.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js" },
-  "dependencies": { "pg": "^8.13.1" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node local-server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
 }

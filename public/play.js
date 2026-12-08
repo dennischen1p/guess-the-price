@@ -1,5 +1,8 @@
 const GAME_CODE = (new URLSearchParams(location.search).get("g") || "").trim().toLowerCase();
 const TOKEN_KEY = `holiday-price-game-token-${GAME_CODE}`;
+const THEME_KEY = `holiday-price-game-theme-${GAME_CODE}`;
+// Show the last-seen theme right away so the page doesn't flash a different one while loading.
+if (localStorage.getItem(THEME_KEY)) document.body.dataset.theme = localStorage.getItem(THEME_KEY);
 const SCREENS = ["screen-loading", "screen-notfound", "screen-empty", "screen-closed", "screen-name", "screen-round", "screen-done"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const $ = (id) => document.getElementById(id);
@@ -312,6 +315,8 @@ async function init() {
   }
   const config = res.body;
   state.config = config;
+  document.body.dataset.theme = config.theme || "classic";
+  localStorage.setItem(THEME_KEY, document.body.dataset.theme);
   state.items = config.items;
   document.title = config.title;
   $("game-title").textContent = config.title;
