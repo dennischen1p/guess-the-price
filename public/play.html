@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holiday Price Game</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Holiday guessing game</p>
+      <h1 id="game-title">The Holiday Price Is Right</h1>
+      <p id="game-intro" class="hero-copy"></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p id="deadline-banner" class="deadline" role="status" hidden></p>
+  </div>
+
+  <main class="wrap layout">
+    <section class="game" aria-live="polite">
+      <div id="screen-loading" class="panel"><p class="muted">Loading the game...</p></div>
+
+      <div id="screen-notfound" class="panel" hidden>
+        <p class="eyebrow">Game not found</p>
+        <h2>We couldn't find that game</h2>
+        <p class="muted">Check the link your host sent you, or enter the game code.</p>
+        <label for="code-input" class="label">Game code</label>
+        <input id="code-input" class="text-input" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="abc234" />
+        <button id="code-btn" class="btn">Go to game</button>
+      </div>
+
+      <div id="screen-empty" class="panel" hidden>
+        <p class="eyebrow">Almost ready</p>
+        <h2>The host is still setting up</h2>
+        <p class="muted">No items have been added yet. Check back soon!</p>
+      </div>
+
+      <div id="screen-closed" class="panel" hidden>
+        <p class="eyebrow">Submissions closed</p>
+        <h2>This game is closed</h2>
+        <p id="closed-copy" class="muted">Thanks to everyone who played! Check the final leaderboard to see who came closest.</p>
+      </div>
+
+      <div id="screen-name" class="panel" hidden>
+        <p class="eyebrow">Before you begin</p>
+        <h2>Who's playing?</h2>
+        <p id="signin-copy" class="muted"></p>
+        <label for="name-input" class="label">Your name</label>
+        <input id="name-input" class="text-input" maxlength="60" autocomplete="name" placeholder="Jane Doe" />
+        <p id="name-error" class="error" hidden></p>
+        <div id="email-field">
+          <label for="email-input" class="label">Email</label>
+          <input id="email-input" type="email" class="text-input" maxlength="254" autocomplete="email" placeholder="jane@example.com" />
+          <p id="email-error" class="error" hidden></p>
+        </div>
+        <button id="start-btn" class="btn">Start game</button>
+      </div>
+
+      <div id="screen-round" hidden>
+        <div class="progress-row">
+          <p id="round-label" class="strong"></p>
+          <p id="running-total" class="muted"></p>
+        </div>
+        <div id="progress" class="progress" aria-hidden="true"></div>
+        <div class="round-grid">
+          <figure class="item-card">
+            <div class="item-image"><img id="item-image" alt="" /></div>
+            <figcaption class="item-text">
+              <p id="item-eyebrow" class="eyebrow"></p>
+              <h2 id="item-name"></h2>
+              <p id="item-subtitle" class="muted"></p>
+            </figcaption>
+          </figure>
+          <div class="panel">
+            <div id="guess-form">
+              <p class="strong large">Your price guess</p>
+              <p class="muted">Enter whole dollars or cents, such as 12 or 12.50.</p>
+              <label for="guess-input" class="label">Price in USD</label>
+              <div class="money-input">
+                <span aria-hidden="true">$</span>
+                <input id="guess-input" inputmode="decimal" autocomplete="off" placeholder="12.50" />
+              </div>
+              <p id="guess-error" class="error" hidden></p>
+              <button id="guess-btn" class="btn">Lock in guess</button>
+            </div>
+            <div id="reveal" hidden>
+              <p class="eyebrow">Actual price</p>
+              <p id="reveal-price" class="big-number"></p>
+              <div class="result-box">
+                <p>Your guess: <strong id="reveal-guess"></strong></p>
+                <p>Difference this round: <strong id="reveal-diff"></strong></p>
+                <p>Running total: <strong id="reveal-total"></strong></p>
+              </div>
+              <button id="next-btn" class="btn">Next item</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-done" class="panel" hidden>
+        <p class="eyebrow">Game complete</p>
+        <h2>Thanks for playing, <span id="done-name"></span>!</h2>
+        <p class="muted">Your total difference across all items:</p>
+        <p id="done-total" class="big-number"></p>
+        <p id="done-rank" class="strong"></p>
+        <div class="table-scroll">
+          <table class="breakdown">
+            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Guess</th><th scope="col" class="num">Actual</th><th scope="col" class="num">Difference</th></tr></thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p id="global-error" class="error" hidden></p>
+    </section>
+
+    <aside class="leaderboard panel" aria-labelledby="lb-title">
+      <h2 id="lb-title">Leaderboard</h2>
+      <p class="muted small">Lowest total difference wins</p>
+      <ol id="lb-list" class="lb-list"></ol>
+      <p id="lb-status" class="muted small">Loading...</p>
+    </aside>
+  </main>
+
+  <footer class="wrap footer muted small">
+    <a href="/host">Host your own game</a>
+  </footer>
+  <script src="/play.js" type="module"></script>
+</body>
+</html>

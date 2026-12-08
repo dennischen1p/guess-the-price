@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Holiday Price Is Right</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Holiday guessing game</p>
+      <h1>The Holiday Price Is Right</h1>
+      <p class="hero-copy">Guess the price of each item. The player whose guesses add up closest to the real prices wins. Host your own game with your own photos, or join one with a code.</p>
+    </div>
+  </section>
+
+  <main class="wrap admin-grid landing">
+    <section class="panel">
+      <p class="eyebrow">Playing?</p>
+      <h2>Join a game</h2>
+      <p class="muted">Enter the game code your host shared, or just open the link they sent you.</p>
+      <label for="code-input" class="label">Game code</label>
+      <input id="code-input" class="text-input" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="abc234" />
+      <p id="code-error" class="error" hidden></p>
+      <button id="code-btn" class="btn">Go to game</button>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Hosting?</p>
+      <h2>Host your own game</h2>
+      <p class="muted">Create a free host account, add photos and prices for your items, set a closing time, and share the link with family and friends. Each host's games, photos, and results are kept separate.</p>
+      <a href="/host" class="btn btn-link">Host log in or sign up</a>
+    </section>
+  </main>
+  <script>
+    const input = document.getElementById("code-input");
+    function go() {
+      const code = input.value.trim().toLowerCase();
+      const err = document.getElementById("code-error");
+      if (!/^[a-z0-9]{4,12}$/.test(code)) { err.textContent = "Enter the game code, like abc234."; err.hidden = false; input.focus(); return; }
+      location.href = `/play?g=${encodeURIComponent(code)}`;
+    }
+    document.getElementById("code-btn").addEventListener("click", go);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  </script>
+</body>
+</html>

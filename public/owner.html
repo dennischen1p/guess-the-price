@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Site owner | Holiday Price Game</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Site owner</p>
+      <h1>Manage host accounts</h1>
+    </div>
+  </section>
+  <main class="wrap admin">
+    <section id="login" class="panel admin-narrow" hidden>
+      <h2>Enter the site owner key</h2>
+      <p class="muted">This is the ADMIN_KEY value set in Vercel. Hosts don't need this; they use their own accounts at <a href="/host">/host</a>.</p>
+      <label for="key-input" class="label">Site owner key</label>
+      <input id="key-input" type="password" class="text-input" autocomplete="current-password" />
+      <p id="login-error" class="error" hidden></p>
+      <button id="login-btn" class="btn">Log in</button>
+    </section>
+
+    <section id="dashboard" class="panel" hidden>
+      <div class="admin-toolbar">
+        <h2>Host accounts</h2>
+        <div class="toolbar-actions">
+          <button id="refresh-btn" class="btn btn-secondary btn-small">Refresh</button>
+          <button id="logout-btn" class="btn btn-secondary btn-small">Log out</button>
+        </div>
+      </div>
+      <p class="muted">Reset a password when a host forgets theirs: you get a temporary password to send them, and they can change it after logging in. Deleting a host also deletes all of their games, photos, and results.</p>
+      <p id="msg" class="success" role="status" hidden></p>
+      <div class="table-scroll">
+        <table class="breakdown players-table">
+          <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col" class="num">Games</th><th scope="col">Joined</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="hosts-body"></tbody>
+        </table>
+      </div>
+      <p id="hosts-empty" class="muted" hidden>No hosts have signed up yet.</p>
+    </section>
+  </main>
+  <script src="/owner.js" type="module"></script>
+</body>
+</html>

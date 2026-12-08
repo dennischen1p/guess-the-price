@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Host view | Holiday Price Game</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Host view</p>
+      <h1 id="page-heading">Host your own game</h1>
+    </div>
+  </section>
+
+  <main class="wrap admin">
+    <!-- Log in / sign up -->
+    <section id="auth" class="panel admin-narrow" hidden>
+      <div class="tabs" role="tablist" aria-label="Log in or create an account">
+        <button id="tab-login" role="tab" aria-selected="true" aria-controls="login-form">Log in</button>
+        <button id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Create account</button>
+      </div>
+
+      <div id="login-form" role="tabpanel" aria-labelledby="tab-login">
+        <h2 class="section">Welcome back</h2>
+        <label for="login-email" class="label">Email</label>
+        <input id="login-email" type="email" class="text-input" autocomplete="username" />
+        <label for="login-password" class="label">Password</label>
+        <input id="login-password" type="password" class="text-input" autocomplete="current-password" />
+        <p id="login-error" class="error" hidden></p>
+        <button id="login-btn" class="btn">Log in</button>
+        <p class="muted small section">Forgot your password? Ask the person who runs this site to reset it for you.</p>
+      </div>
+
+      <div id="signup-form" role="tabpanel" aria-labelledby="tab-signup" hidden>
+        <h2 class="section">Create a host account</h2>
+        <p class="muted">Your account keeps your games, photos, and results private to you.</p>
+        <label for="signup-name" class="label">Your name</label>
+        <input id="signup-name" class="text-input" maxlength="60" autocomplete="name" />
+        <label for="signup-email" class="label">Email</label>
+        <input id="signup-email" type="email" class="text-input" maxlength="254" autocomplete="username" />
+        <label for="signup-password" class="label">Password</label>
+        <input id="signup-password" type="password" class="text-input" autocomplete="new-password" aria-describedby="password-hint" />
+        <p id="password-hint" class="muted small">At least 8 characters.</p>
+        <div id="signup-code-field" hidden>
+          <label for="signup-code" class="label">Invite code</label>
+          <input id="signup-code" class="text-input" autocomplete="off" aria-describedby="code-hint" />
+          <p id="code-hint" class="muted small">Ask the person who runs this site for the invite code.</p>
+        </div>
+        <p id="signup-error" class="error" hidden></p>
+        <button id="signup-btn" class="btn">Create account</button>
+      </div>
+      <p class="small section"><a href="/">Back to the home page</a></p>
+    </section>
+
+    <!-- My games -->
+    <section id="games-view" hidden>
+      <div class="admin-toolbar">
+        <h2 id="hello"></h2>
+        <div class="toolbar-actions">
+          <button id="password-toggle-btn" class="btn btn-secondary btn-small" aria-expanded="false" aria-controls="password-panel">Change password</button>
+          <button id="logout-btn" class="btn btn-secondary btn-small">Log out</button>
+        </div>
+      </div>
+      <p id="games-error" class="error" hidden></p>
+
+      <div id="password-panel" class="panel section admin-narrow" hidden>
+        <h2>Change password</h2>
+        <label for="current-password" class="label">Current password</label>
+        <input id="current-password" type="password" class="text-input" autocomplete="current-password" />
+        <label for="new-password" class="label">New password (at least 8 characters)</label>
+        <input id="new-password" type="password" class="text-input" autocomplete="new-password" />
+        <p id="password-msg" class="success" role="status" hidden></p>
+        <button id="password-save-btn" class="btn">Save new password</button>
+      </div>
+
+      <div class="panel section">
+        <p class="eyebrow">New game</p>
+        <h2>Create a game</h2>
+        <label for="new-game-title" class="label">Game title</label>
+        <input id="new-game-title" class="text-input" maxlength="80" placeholder="The Holiday Price Is Right" />
+        <p id="create-msg" class="error" hidden></p>
+        <button id="create-game-btn" class="btn">Create game</button>
+      </div>
+
+      <div class="panel section">
+        <h2>My games</h2>
+        <p class="muted small"><span id="game-count">0</span> of <span id="game-max">10</span> games</p>
+        <ul id="games-list" class="games-list"></ul>
+        <p id="games-empty" class="muted" hidden>You don't have any games yet. Create one above.</p>
+      </div>
+    </section>
+
+    <!-- One game -->
+    <section id="dashboard" hidden>
+      <a href="/host" id="back-link" class="back-link">&larr; All my games</a>
+      <div class="admin-toolbar">
+        <h2 id="game-heading"></h2>
+        <div class="toolbar-actions">
+          <a id="open-game-link" href="/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">Open game</a>
+        </div>
+      </div>
+      <p id="dash-error" class="error" hidden></p>
+
+      <div class="panel section">
+        <p class="eyebrow">Share with players</p>
+        <h2>Game link</h2>
+        <p class="muted">Send this link to your players. They can also go to the home page and enter code <span id="share-code" class="code-pill"></span>.</p>
+        <div class="share-box">
+          <label for="share-link" class="visually-hidden">Game link</label>
+          <input id="share-link" class="text-input" readonly />
+          <button id="copy-link-btn" class="btn btn-small">Copy link</button>
+        </div>
+        <p id="copy-msg" class="success" role="status" hidden></p>
+      </div>
+
+      <!-- Items -->
+      <div class="panel section">
+        <div class="admin-toolbar">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2>Items</h2>
+          </div>
+          <p class="muted small"><span id="item-count">0</span> of <span id="item-max">30</span> items</p>
+        </div>
+        <p id="locked-notice" class="notice" hidden>People have started playing, so items are locked to keep scores fair. To change items, use "Reset all results" below first.</p>
+        <div class="table-scroll">
+          <table class="breakdown items-table">
+            <thead><tr><th scope="col">#</th><th scope="col">Photo</th><th scope="col">Item</th><th scope="col" class="num">Price</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="items-body"></tbody>
+          </table>
+        </div>
+        <p id="items-empty" class="muted" hidden>No items yet. Add your first one below.</p>
+
+        <div id="item-form" class="panel section" style="background:#FFFFFF">
+          <h2 id="item-form-title">Add an item</h2>
+          <label for="item-name" class="label">Item name</label>
+          <input id="item-name" class="text-input" maxlength="100" placeholder="Fuzzy reindeer slippers" />
+          <label for="item-subtitle" class="label">Description (optional)</label>
+          <input id="item-subtitle" class="text-input" maxlength="200" placeholder="One pair, adult size" />
+          <label for="item-price" class="label">Actual price (USD)</label>
+          <div class="money-input"><span aria-hidden="true">$</span><input id="item-price" inputmode="decimal" placeholder="24.99" autocomplete="off" /></div>
+          <label for="item-photo" class="label">Photo</label>
+          <input id="item-photo" type="file" accept="image/*" class="text-input" />
+          <p class="muted small">JPG, PNG, or WebP. Large photos are shrunk automatically. On iPhone, if a photo won't load, choose "Most Compatible" in Settings &gt; Camera &gt; Formats.</p>
+          <img id="item-preview" class="preview" alt="Photo preview" hidden />
+          <p id="item-msg" class="error" role="status" hidden></p>
+          <div class="btn-row">
+            <button id="item-save-btn" class="btn">Add item</button>
+            <button id="item-cancel-btn" class="btn btn-secondary" hidden>Cancel editing</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Settings -->
+        <div class="panel">
+          <p class="eyebrow">Step 2</p>
+          <h2>Game settings</h2>
+          <label for="title-input" class="label">Game title</label>
+          <input id="title-input" class="text-input" maxlength="80" />
+          <label for="intro-input" class="label">Welcome message</label>
+          <textarea id="intro-input" class="text-input" maxlength="600"></textarea>
+          <p class="label">How players sign in</p>
+          <div class="radio-row" role="radiogroup" aria-label="How players sign in">
+            <label><input type="radio" name="signin" value="email" /> Name and email (one play per email)</label>
+            <label><input type="radio" name="signin" value="name" /> Name only (one play per name)</label>
+          </div>
+          <p class="muted small">"Name only" is easiest for kids. "Name and email" makes it harder to play twice. Emails are only shown to you.</p>
+          <p id="settings-msg" class="success" role="status" hidden></p>
+          <button id="settings-save-btn" class="btn">Save settings</button>
+        </div>
+
+        <!-- Closing time -->
+        <div class="panel">
+          <p class="eyebrow">Step 3 (optional)</p>
+          <h2>Closing time</h2>
+          <p id="status-line" class="status-line"></p>
+          <p id="status-detail" class="muted"></p>
+          <label for="closes-input" class="label">Close submissions at (your local time)</label>
+          <input id="closes-input" type="datetime-local" class="text-input" />
+          <p id="tz-note" class="muted small"></p>
+          <button id="save-close-btn" class="btn">Save closing time</button>
+          <div class="btn-row">
+            <button id="close-now-btn" class="btn btn-secondary">Close now</button>
+            <button id="no-deadline-btn" class="btn btn-secondary">Remove deadline</button>
+          </div>
+          <p id="close-msg" class="success" role="status" hidden></p>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="panel section">
+        <div class="admin-toolbar">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>Players</h2>
+          </div>
+          <div class="toolbar-actions">
+            <button id="refresh-btn" class="btn btn-secondary btn-small">Refresh</button>
+            <button id="export-btn" class="btn btn-small">Export CSV</button>
+          </div>
+        </div>
+        <p class="muted"><span id="finished-count">0</span> finished | <span id="progress-count">0</span> in progress</p>
+        <p id="export-msg" class="success" role="status" hidden></p>
+        <div class="table-scroll">
+          <table class="breakdown players-table">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col" class="num">Total difference</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="players-body"></tbody>
+          </table>
+        </div>
+        <p id="players-empty" class="muted" hidden>No one has played yet.</p>
+
+        <div class="section">
+          <h2>Reset all results</h2>
+          <p class="muted">Deletes every player and score in this game so everyone can play again. Your items and settings are kept. Use this after a test run, or to unlock items for editing.</p>
+          <label for="reset-input" class="label">Type RESET to confirm</label>
+          <input id="reset-input" class="text-input" autocomplete="off" />
+          <button id="reset-btn" class="btn btn-danger">Reset all results</button>
+          <p id="reset-msg" class="success" role="status" hidden></p>
+        </div>
+      </div>
+
+      <div class="panel section">
+        <h2>Delete this game</h2>
+        <p class="muted">Permanently deletes this game, its photos, and all results. This can't be undone.</p>
+        <label for="delete-game-input" class="label">Type DELETE to confirm</label>
+        <input id="delete-game-input" class="text-input" autocomplete="off" />
+        <button id="delete-game-btn" class="btn btn-danger">Delete game</button>
+        <p id="delete-game-msg" class="success" role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script src="/host.js" type="module"></script>
+</body>
+</html>
